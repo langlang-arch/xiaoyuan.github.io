@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>最喜欢小远远 💖</title>
+  <style>
+    :root{
+      --bg1:#fff2f8;
+      --bg2:#fff9f0;
+      --accent:#ff6fa3;
+      --text:#3b1f2b;
+    }
+    html,body{height:100%;margin:0;font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));}
+    .wrap{
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:18px;
+      padding:24px;
+    }
+    .card{
+      background: rgba(255,255,255,0.6);
+      padding:30px 40px;
+      border-radius:18px;
+      box-shadow: 0 10px 30px rgba(59,27,43,0.12);
+      backdrop-filter: blur(6px);
+      text-align:center;
+    }
+    .title{
+      font-size: clamp(28px,7vw,64px);
+      color:var(--text);
+      font-weight:800;
+      letter-spacing:2px;
+      margin:0;
+      display:inline-block;
+      transform-origin:center;
+      animation: float 3.5s ease-in-out infinite;
+    }
+    @keyframes float{
+      0%{transform: translateY(0) rotate(-1deg) scale(1);}
+      50%{transform: translateY(-8px) rotate(1deg) scale(1.02);}
+      100%{transform: translateY(0) rotate(-1deg) scale(1);}
+    }
+    .sub{
+      margin-top:10px;
+      font-size:16px;
+      color:#6b5360;
+    }
+    .heart-btn{
+      margin-top:16px;
+      border:0;
+      background:linear-gradient(90deg,var(--accent),#ff9ab8);
+      color:white;
+      padding:10px 18px;
+      border-radius:50px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 6px 16px rgba(255,111,163,0.28);
+      transition: transform .18s ease;
+    }
+    .heart-btn:active{transform:scale(.96);}
+    .hearts{
+      position:fixed;
+      left:50%;
+      top:20%;
+      pointer-events:none;
+      transform:translateX(-50%);
+    }
+    .heart{
+      position:absolute;
+      width:18px;height:18px;
+      transform:translateY(0);
+      opacity:0;
+      will-change:transform,opacity;
+    }
+    .heart svg {width:100%;height:100%;}
+    .note{font-size:13px;color:#7b5e6b;margin-top:8px;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main" aria-label="最喜欢小远远">
+      <h1 class="title" id="mainText">最喜欢小远远</h1>
+      <div class="sub">点一下心，让爱飞起来 ✨</div>
+      <button class="heart-btn" id="btn" aria-pressed="false">❤ 点我</button>
+      <div class="note">如果要换成别的名字告诉我~我会悄悄改好的。</div>
+    </div>
+  </div>
+
+  <div class="hearts" id="heartsContainer" aria-hidden="true"></div>
+
+  <script>
+    const btn = document.getElementById('btn');
+    const hearts = document.getElementById('heartsContainer');
+    let pressed = false;
+
+    btn.addEventListener('click', () => {
+      pressed = !pressed;
+      btn.setAttribute('aria-pressed', String(pressed));
+      btn.textContent = pressed ? '❤ 已收藏' : '❤ 点我';
+      popHearts(8);
+      pulseText();
+    });
+
+    function pulseText(){
+      const el = document.getElementById('mainText');
+      el.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.08)' },
+        { transform: 'scale(1)' }
+      ], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    }
+
+    function popHearts(count=6){
+      for(let i=0;i<count;i++){
+        const wrapper = document.createElement('div');
+        wrapper.className = 'heart';
+        wrapper.style.left = Math.random()*160 - 80 + 'px';
+        const delay = Math.random()*120;
+        wrapper.style.opacity = '1';
+        wrapper.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 20s-7-4.436-9-7.5C1.5 9.634 4.09 6 7.5 6 9.06 6 10 7 12 9c2-2 2.94-3 4.5-3 3.41 0 6 3.634 4.5 6.5C19 15.564 12 20 12 20z" fill="#ff6fa3"/>
+          </svg>
+        `;
+        hearts.appendChild(wrapper);
+
+        const duration = 1200 + Math.random()*800;
+        wrapper.animate([
+          { transform: 'translateY(0) scale(0.6)', opacity: 1 },
+          { transform: `translateY(-${120 + Math.random()*200}px) scale(1)`, opacity: 0 }
+        ], { duration, easing: 'cubic-bezier(.2,.8,.2,1)', delay });
+        setTimeout(() => wrapper.remove(), duration + delay + 80);
+      }
+    }
+  </script>
+</body>
+</html>
